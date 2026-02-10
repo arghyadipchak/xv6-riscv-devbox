@@ -6,7 +6,6 @@ LABEL org.opencontainers.image.authors="Arghyadip Chakraborty"
 LABEL org.opencontainers.image.url="https://github.com/arghyadipchak/xv6-riscv-devbox"
 LABEL org.opencontainers.image.source="https://github.com/arghyadipchak/xv6-riscv-devbox"
 LABEL org.opencontainers.image.documentation="https://github.com/arghyadipchak/xv6-riscv-devbox#readme"
-LABEL org.opencontainers.image.version="1.0"
 
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \

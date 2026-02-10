@@ -1,0 +1,32 @@
+services:
+  xv6-devbox:
+    build: .
+    image: xv6-riscv-devbox
+    container_name: xv6-devbox
+    hostname: xv6
+    stdin_open: true
+    tty: true
+    user: '${UID:-1000}:${GID:-1000}'
+    volumes:
+      - /etc/passwd:/etc/passwd:ro
+      - /etc/group:/etc/group:ro
+      - ./xv6-riscv:/xv6-riscv
+
+# Usage:
+#   1. Clone this repository:
+#      git clone https://github.com/arghyadipchak/xv6-riscv-devbox.git
+#      cd xv6-riscv-devbox
+#
+#   2. Clone xv6-riscv repository:
+#      git clone https://github.com/mit-pdos/xv6-riscv.git
+#
+#   3. Set your user ID and group ID (one time per session):
+#      export UID=$(id -u) && export GID=$(id -g)
+#
+#   4. Run the container:
+#      docker compose run --rm xv6-devbox
+#
+#   5. Inside the container, build and run xv6:
+#      make && make qemu
+#
+#   Exit QEMU: Ctrl-A then x

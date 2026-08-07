@@ -1,7 +1,6 @@
 services:
   xv6-devbox:
-    build: .
-    image: xv6-riscv-devbox
+    image: arghyadipchak/xv6-riscv-devbox:latest
     container_name: xv6-devbox
     hostname: xv6
     stdin_open: true
